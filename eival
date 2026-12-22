@@ -27,12 +27,12 @@ xsltproc = proc.new_xslt30_processor()
 retval = 0
 for fn in args.files:
     xmlcontent = pathlib.Path(fn).read_text()
-    roottag = xml.etree.ElementTree.fromstring(xmlcontent).tag
-    if roottag == "{urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100}CrossIndustryInvoice":
+    rtag = xml.etree.ElementTree.fromstring(xmlcontent).tag
+    if rtag == "{urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100}CrossIndustryInvoice":
         rtype = "CII"
-    elif roottag == "{urn:oasis:names:specification:ubl:schema:xsd:Invoice-2}Invoice":
+    elif rtag == "{urn:oasis:names:specification:ubl:schema:xsd:Invoice-2}Invoice":
         rtype = "UBL"
-    elif roottag == "M_INVOIC":
+    elif rtag == "M_INVOIC":
         rtype = "EDIFACT"
     else:
         print(f"{fn}: unsupported type")
